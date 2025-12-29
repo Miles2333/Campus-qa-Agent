@@ -1,0 +1,35 @@
+# LLM 相关
+openai>=1.0.0
+langchain>=0.1.0
+langchain-openai>=0.0.5
+langchain-community>=0.0.10
+
+# 向量数据库
+chromadb>=0.4.0
+faiss-cpu>=1.7.4
+
+# 文本处理
+tiktoken>=0.5.0
+sentence-transformers>=2.2.0
+rank-bm25>=0.2.2
+jieba>=0.42.1
+
+# 数据爬取
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# Web 框架
+gradio>=4.0.0
+fastapi>=0.104.0
+uvicorn>=0.24.0
+
+# 数据处理
+pandas>=2.0.0
+numpy>=1.24.0
+pyyaml>=6.0.0
+python-dotenv>=1.0.0
+
+# 文档解析
+pypdf>=3.17.0
+python-docx>=1.0.0

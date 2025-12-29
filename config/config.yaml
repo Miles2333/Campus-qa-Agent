@@ -1,0 +1,91 @@
+# 校园智能答疑 Agent 配置文件
+
+# LLM 配置
+llm:
+  provider: "openai"  # openai / zhipu / qwen (DeepSeek兼容OpenAI格式)
+  model: "deepseek-chat"
+  api_key: "your-api-key-here"  # 请替换为你的 API Key
+  api_base: "https://api.deepseek.com/v1"
+  temperature: 0.3
+  max_tokens: 1024
+
+# Embedding 配置
+embedding:
+  provider: "local"  # openai / local (使用本地模型免费)
+  model: "text-embedding-ada-002"
+  # 本地模型配置（如使用 sentence-transformers）
+  local_model: "BAAI/bge-small-zh-v1.5"
+
+# 知识库配置
+knowledge_base:
+  # 向量数据库
+  vector_store:
+    type: "chroma"  # chroma / faiss
+    persist_directory: "./data/vector_db"
+    collection_name: "campus_qa"
+  
+  # 文档分块
+  chunk:
+    size: 500
+    overlap: 50
+    separators: ["\n\n", "\n", "。", "；", " "]
+
+# 检索配置
+retrieval:
+  # 双路召回
+  hybrid:
+    bm25_weight: 0.3
+    vector_weight: 0.7
+  
+  # 召回数量（减少以加快速度）
+  top_k: 3
+  
+  # 重排序（关闭以加快响应）
+  rerank:
+    enabled: false
+    model: "BAAI/bge-reranker-base"
+
+# Agent 配置
+agent:
+  # 置信度阈值（低于此值转人工）
+  confidence_threshold: 0.7
+  
+  # 最大对话轮数
+  max_turns: 10
+  
+  # 是否启用 Few-shot
+  use_few_shot: true
+
+# 爬虫配置
+crawler:
+  # 目标网站（示例）
+  targets:
+    - name: "学校官网"
+      url: "https://www.example-university.edu.cn"
+      patterns: ["/notice/*", "/news/*"]
+    - name: "教务处"
+      url: "https://jwc.example-university.edu.cn"
+      patterns: ["/info/*", "/policy/*"]
+  
+  # 请求设置
+  request:
+    timeout: 10
+    delay: 1  # 请求间隔（秒）
+    headers:
+      User-Agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+
+# Web 服务配置
+web:
+  host: "0.0.0.0"
+  port: 7860
+  share: false
+
+# 反馈系统配置
+feedback:
+  # 存储路径
+  storage_path: "./data/feedback"
+  
+  # Badcase 监控
+  badcase:
+    enabled: true
+    threshold: 0.5  # 负面反馈率阈值

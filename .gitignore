@@ -1,0 +1,65 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+data/vector_db/
+data/feedback/
+*.cache
+*.pkl
+*.pickle
+.jieba.cache
+# 保留示例数据，忽略用户数据
+# data/raw/*.json
+# data/faq/*.json
+
+# LLM/API keys (NEVER commit)
+config/config_local.yaml
+.env.local
+
+# Logs
+*.log
+
+# Cache
+.streamlit/
+.pytest_cache/
+.coverage
+
+# Node modules (if any frontend uses npm)
+node_modules/
